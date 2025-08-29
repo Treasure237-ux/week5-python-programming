@@ -1,3 +1,5 @@
+import utils.transport
+import utils.session
 # polymorphism method1
 class Vehicle:
     def __init__(self, type, movement, transport_means):

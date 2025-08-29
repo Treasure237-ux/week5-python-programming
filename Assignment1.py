@@ -1,20 +1,20 @@
 # Base Class
 class Smartphone:
-    def __init__(self, brand, model, battery_life):
+    def __init__(self, brand, model, battery_life,):
         self.brand = brand
         self.model = model
         self.battery_life = battery_life  # in hours
         self.is_on = False
     
     def power_on(self):
-        if not self.is_on:
+        if self.is_on == False:
             self.is_on = True
             print(f"{self.brand} {self.model} is now ON.")
         else:
             print(f"{self.brand} {self.model} is already ON.")
 
     def power_off(self):
-        if self.is_on:
+        if self.is_on == True:
             self.is_on = False
             print(f"{self.brand} {self.model} is now OFF.")
         else:
@@ -38,7 +38,7 @@ class GamingSmartphone(Smartphone):
         self.gpu_power = gpu_power
     
     def play_game(self, game_name, hours):
-        if self.is_on:
+        if self.is_on == True:
             print(f"Playing {game_name} on {self.model} with GPU power {self.gpu_power}")
             self.use_battery(hours * 2)  # gaming drains faster
         else:
@@ -51,7 +51,7 @@ class CameraSmartphone(Smartphone):
         self.camera_megapixels = camera_megapixels
     
     def take_photo(self):
-        if self.is_on:
+        if self.is_on == True:
             print(f"📸 Photo taken with {self.camera_megapixels}MP camera on {self.model}")
             self.use_battery(1)
         else:
